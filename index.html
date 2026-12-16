@@ -1,75 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Lucky | Generador de números</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <title>Lucky</title>
+    <script src="javascript.js" defer></script>
 </head>
 <body>
-    <main class="d-flex justify-content-center align-items-center mainContainer">
-        <h1 class="my-5 pt-5 display-2">Bienvenidos a Lucky</h1>
-        <div class="divMustCenter">
-
-            <h3 class="mb-4">Tus Numeros Son:</h3>
-
-            <p class="item lotoNumb lead formingBorderShadows">POWER BALL: 
-                <span id="numeroDeLoto" class="text-success"></span> - 
-                <span id="numeroDePower" class="text-white makeRound"></span></p>
-
-            <p class="item powerNumb lead formingBorderShadows"><span class="text-danger">Fantasy<span class="text-primary biggerNumb">5</span></span>: <span id="numeroDeFantasy" class="text-success"></span></p>
-            <p class="lead formingBorderShadows">FL <span class="text-danger">MEGA </span><span class="text-primary">MILLIONS</span>: 
-                <span id="megaMillionsNumb" class="text-success"></span> - <span id="megaPower" class="text-white makeRound"></span></p>
-
-            <p class="cashTextColor lead formingBorderShadows">CASH<span class="text-primary biggerNumb">4</span>LIFE: <span id="cashLife" class="text-success"></span> - <span id="cashLifePower" class="text-white makeRound">x</span></p>  
-
-            <p class="item cash3numb lead formingBorderShadows">Pick-3: <span id="Cash-3" class="text-success"></span></p>
-            <p class="item cash2numb mb-5 lead formingBorderShadows">Pick-2: <span id="Cash-2" class="text-success"></span></p>
+    <header class="hero">
+        <h1>Bienvenidos a Lucky</h1>
+        <p>Tus números, elegidos al azar por tu propia máquina.</p>
+        <div class="actions">
+            <button type="button" id="masbtn" class="btn btn-primary">Más números</button>
+            <a class="btn" href="https://cash.app/$cashglez" target="_blank" rel="noopener noreferrer">Cómprame un café</a>
         </div>
-        <div>
-            <button type="button" id="masbtn" class="btn btn-outline-dark btn-rounded" onclick="resultadoLoto()">Mas Numeros</button>
-            <a href="https://cash.app/$cashglez" target="_blank" class="text-center">
-                <button type="button" class="btn btn-outline-dark btn-rounded">
-                    Comprame un cafe 
-                </button>
-            </a>
-        </div>
+    </header>
+
+    <main>
+        <div id="games" class="games" aria-live="polite"></div>
+        <noscript>Activa JavaScript para generar tus números.</noscript>
     </main>
-    <footer>
-            <!-- Footer -->
-    <footer class="text-center text-white footer" style="background-color: #0a4275;">
-      <!-- Grid container -->
-      <div class="container p-4 pb-0">
-        <!-- Section: CTA -->
-        <section class="">
-            <p class="d-flex justify-content-center align-items-center">
-                <span class="me-3 text-center">Gracias por su visita!</span> 
-            </p>
-            <!-- <a href="https://cash.app/$cashglez" target="_blank" class="text-center">
-                <button type="button" class="btn btn-outline-light btn-rounded">
-                    Comprame un cafe. 
-                </button>
-            </a> -->
-        </section>
-        <!-- Section: CTA -->
-      </div>
-      <!-- Grid container -->
-  
-      <!-- Copyright -->
-      <div class="text-center p-3">
-        © 2023 Copyright:
-        <a class="text-white" href="https://64bittechnology.com/" target="_blank">64bittechnology.com</a>
-      </div>
-      <!-- Copyright -->
-    </footer>
-    <!-- Footer -->
-    </footer>
-    
 
-    <script src="javascript.js">
-   
-    </script>
+    <footer>
+        <p>¡Gracias por su visita!</p>
+        <p>Solo por diversión. Los números son aleatorios y no predicen ningún sorteo. 18+.</p>
+        <p>© <span id="year">2026</span> <a href="https://duxbyte.com/" target="_blank" rel="noopener noreferrer">-DUXBYTE.COM</a></p>
+    </footer>
 </body>
 </html>

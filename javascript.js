@@ -1,108 +1,89 @@
+'use strict';
 
-function resultadoLoto(){
-    
-    var number, randomlist1, randomlist2, randomlist3, randomlist4, randomlist5, randomlist6, randomlist7, randomlist8, randomlist9;
+// Game rules. main = numbered balls (no repeats), bonus = separate ball,
+// digits = Pick games (0-9, repeats allowed).
+const GAMES = [
+    { name: 'Powerball', color: '#ff4d5e', main: { count: 5, max: 69 }, bonus: { max: 26, label: 'Powerball' } },
+    { name: 'Mega Millions', color: '#ffc53d', main: { count: 5, max: 70 }, bonus: { max: 24, label: 'Mega Ball' } },
+    { name: 'Millionaire for Life', color: '#3ddc97', main: { count: 5, max: 58 }, bonus: { max: 5, label: 'Millionaire Ball' } },
+    { name: 'Fantasy 5', color: '#4cc3ff', main: { count: 5, max: 36 } },
+    { name: 'Pick 3', color: '#b794ff', digits: 3 },
+    { name: 'Pick 2', color: '#ff8fc7', digits: 2 },
+];
 
-    randomlist1 = [];
-
-    for (var i = 0; i < 5; i++) {
-        number = Math.round(Math.random() * 69);
-        randomlist1.push(number);
-        console.log(randomlist1);
-    }
-    
-    randomlist2 = [];
-    
-    for (var i = 0; i < 1; i++) {
-        number = Math.round(Math.random() * 25) + 1;
-        randomlist2.push(number);
-        console.log(randomlist2)
-    }
-    
-    randomlist3 = [];
-    
-    for (var i = 1; i <= 3; i++) {
-        number = Math.round(Math.random() * 8) + 1;
-        randomlist3.push(number);
-        console.log(randomlist3)
-    }
-    
-    randomlist4 = [];
-    
-    for (var i = 1; i <= 2; i++) {
-        number = Math.round(Math.random() * 8) + 1;
-        randomlist4.push(number);
-    }
-
-    randomlist5 = [];
-    
-    for (var i = 0; i < 5; i++) {
-        number = Math.round(Math.random() * 36);
-        randomlist5.push(number);
-    }
-
-    // megamillions
-    randomlist6 = [];
-    
-    for (var i = 0; i < 5; i++) {
-        number = Math.round(Math.random() * 70);
-        randomlist6.push(number);
-    }
-
-    randomlist7 = [];
-    for (var i = 0; i < 1; i++) {
-        number = Math.round(Math.random() * 24) + 1;
-        randomlist7.push(number);
-    }
-    // end megamillions
-
-    // cash 4 life
-
-    randomlist8 = [];
-    for (var i = 0; i < 5; i++) {
-        number = Math.round(Math.random() * 60);
-        randomlist8.push(number);
-    }
-
-    randomlist9 = [];
-    for (var i = 0; i < 1; i++) {
-        number = Math.round(Math.random() * 3) + 1;
-        randomlist9.push(number);
-    }
-    // end cash 4 life
-
-
-    let numeroDeLoteria = document.getElementById("numeroDeLoto");
-    numeroDeLoteria = numeroDeLoteria.innerHTML = randomlist1;
-    
-    let numeroPower = document.getElementById("numeroDePower");
-    numeroPower = numeroPower.innerHTML = randomlist2;
-
-    let numeroFantasy = document.getElementById("numeroDeFantasy");
-    numeroFantasy = numeroFantasy.innerHTML = randomlist5;
-    
-    let Cash3 = document.getElementById("Cash-3");
-    Cash3 = Cash3.innerHTML = randomlist3;
-    
-    let Cash2 = document.getElementById("Cash-2");
-    Cash2 = Cash2.innerHTML = randomlist4;
-
-    let megaM = document.getElementById("megaMillionsNumb");
-    megaM = megaM.innerHTML = randomlist6;
-
-    let megaPower = document.getElementById("megaPower");
-    megaPower = megaPower.innerHTML = randomlist7;
-
-    let cashForLife = document.getElementById("cashLife");
-    cashForLife = cashForLife.innerHTML = randomlist8;
-
-    let cashForLifePower = document.getElementById("cashLifePower");
-    cashForLifePower = cashForLifePower.innerHTML = randomlist9;
+// Unbiased random integer from 0 to n - 1.
+function randomInt(n) {
+    const limit = Math.floor(2 ** 32 / n) * n;
+    const buffer = new Uint32Array(1);
+    do {
+        crypto.getRandomValues(buffer);
+    } while (buffer[0] >= limit);
+    return buffer[0] % n;
 }
 
-resultadoLoto();
+// `count` different numbers from 1 to max, sorted.
+function drawUnique(count, max) {
+    const picked = new Set();
+    while (picked.size < count) {
+        picked.add(randomInt(max) + 1);
+    }
+    return [...picked].sort((a, b) => a - b);
+}
 
+function createBall(value, index, bonusLabel) {
+    const ball = document.createElement('li');
+    ball.className = bonusLabel ? 'ball bonus' : 'ball';
+    ball.style.setProperty('--i', index);
+    ball.textContent = value;
+    if (bonusLabel) {
+        ball.setAttribute('aria-label', `${bonusLabel}: ${value}`);
+        ball.title = bonusLabel;
+    }
+    return ball;
+}
 
+function draw(game, list) {
+    const numbers = game.digits
+        ? Array.from({ length: game.digits }, () => randomInt(10))
+        : drawUnique(game.main.count, game.main.max);
 
+    const balls = numbers.map((n, i) => createBall(n, i));
+    if (game.bonus) {
+        balls.push(createBall(randomInt(game.bonus.max) + 1, balls.length, game.bonus.label));
+    }
+    list.replaceChildren(...balls);
+}
 
+function createCard(game) {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.style.setProperty('--accent', game.color);
 
+    const title = document.createElement('h2');
+    title.textContent = game.name;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'redraw';
+    button.textContent = 'Cambiar';
+    button.setAttribute('aria-label', `Cambiar números de ${game.name}`);
+
+    const list = document.createElement('ul');
+    list.className = 'balls';
+
+    button.addEventListener('click', () => draw(game, list));
+    card.append(title, button, list);
+
+    return { card, redraw: () => draw(game, list) };
+}
+
+const cards = GAMES.map(createCard);
+document.getElementById('games').append(...cards.map(({ card }) => card));
+
+function drawAll() {
+    cards.forEach(({ redraw }) => redraw());
+}
+
+document.getElementById('masbtn').addEventListener('click', drawAll);
+document.getElementById('year').textContent = new Date().getFullYear();
+drawAll();
